@@ -79,7 +79,7 @@ export default function Hero() {
           <AuthorityHub />
           <p className="mt-8 flex items-center justify-center gap-2 text-xs text-slate-400">
             <CircleDot className="h-3.5 w-3.5 text-cyan-glow" aria-hidden="true" />
-            Interactive concept rebuilt in-page from the hub artwork — seeded demo data, not a live product
+            Interactive demo — seeded sample data, not a live system
           </p>
         </motion.div>
       </div>

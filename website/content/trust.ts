@@ -46,7 +46,7 @@ export const trustItems: TrustItem[] = [
 
 export const trustMeta = {
   title: "Non-Negotiables",
-  subtitle: "From the GOD++++ build prompt — fail-closed, scoped, exact-bound, honest, evidence-backed.",
+  subtitle: "Every grant is scoped, expiring and auditable — by design, not by policy document.",
 };
 
 export const navLinks = [

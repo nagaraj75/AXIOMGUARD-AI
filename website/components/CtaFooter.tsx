@@ -33,7 +33,7 @@ export default function CtaFooter() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-navy-700/60 pt-8 text-xs text-slate-400 sm:flex-row">
           <p>© 2026 AXIOMGUARD AI — Runtime Authority &amp; Permission Intelligence Platform</p>
-          <p className="font-mono">Concept artwork · Demo content · No production state</p>
+          <p className="font-mono">Interactive demo · Seeded sample data</p>
         </div>
       </div>
     </footer>

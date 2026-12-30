@@ -430,6 +430,16 @@ export default function ConsolePreview() {
   const [sec, setSec] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Screen cards below launch into this demo via a custom event.
+  useEffect(() => {
+    const onConsole = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (screens.some((s) => s.id === id)) setActiveId(id);
+    };
+    window.addEventListener("axiomguard:console", onConsole);
+    return () => window.removeEventListener("axiomguard:console", onConsole);
+  }, []);
+
   useEffect(() => {
     if (paused) return;
     const t = window.setInterval(() => setSec((s) => s + 1), 1000);
@@ -510,7 +520,7 @@ export default function ConsolePreview() {
             </motion.div>
           </AnimatePresence>
           <p className="mt-4 border-t border-navy-700/60 pt-3 text-[11px] text-slate-500">
-            Interactive concept of Screen {active.num} from the UI Screen Pack — seeded simulation, not a production console. {active.purpose}
+            Live demo of the {active.title} — seeded sample data. {active.purpose}
           </p>
         </div>
       </div>

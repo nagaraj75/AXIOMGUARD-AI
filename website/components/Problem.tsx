@@ -33,7 +33,7 @@ export default function Problem() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/hero-authority.svg" alt="Concept: agent orb sealed inside concentric policy rings with a lease timer arc" className="aspect-[10/3] w-full object-cover" />
         <figcaption className="border-t border-navy-700/70 px-5 py-3 text-xs text-slate-400">
-          Concept art (code-drawn SVG) — the governed agent: policy rings plus a lease TTL arc, not a product screenshot.
+          The governed agent — policy rings plus a lease TTL arc.
         </figcaption>
       </figure>
     </Section>

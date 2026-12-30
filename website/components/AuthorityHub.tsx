@@ -218,7 +218,7 @@ export default function AuthorityHub() {
         </p>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{active.detail}</p>
         <p className="mt-3 text-[11px] text-slate-400">
-          Interactive concept rebuilt from the hub artwork — click a segment, input or outcome.
+          Interactive demo — click a segment, input or outcome to explore.
         </p>
       </motion.div>
     </div>

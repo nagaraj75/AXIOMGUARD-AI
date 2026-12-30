@@ -24,7 +24,7 @@ export default function TrustSection() {
   return (
     <Section
       id="trust"
-      eyebrow={trustMeta.title}
+      eyebrow="Built-in guardrails"
       title={trustMeta.title}
       subtitle={trustMeta.subtitle}
     >

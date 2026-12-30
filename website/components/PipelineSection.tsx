@@ -43,7 +43,7 @@ export default function PipelineSection() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/flow-pipeline.svg" alt="Concept pipeline diagram: agent orb passing through identity, policy, lease and monitoring gates" className="aspect-[10/3] w-full object-cover" />
         <figcaption className="border-t border-navy-700/70 px-5 py-3 text-xs text-slate-400">
-          Concept pipeline art (code-drawn SVG) — module relationships, not a live system.
+          Pipeline overview — how an agent request travels from identity to audit evidence.
         </figcaption>
       </figure>
 
@@ -189,7 +189,7 @@ export default function PipelineSection() {
             <dd className="mt-1 text-slate-300">{active.prerequisite}</dd>
           </dl>
           <p className="mt-5 rounded-lg border border-dashed border-amber/30 bg-amber/5 px-3 py-2.5 text-[11px] leading-relaxed text-amber/90">
-            Concept architecture diagram — shows module relationships, not a live system.
+            Tour the pipeline with Play — each module hands off to the next.
           </p>
         </motion.div>
       </div>
