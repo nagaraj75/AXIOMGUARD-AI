@@ -27,15 +27,16 @@ npm run typecheck # tsc --noEmit
 4. Node.js Version: **22.x**
 5. Redeploy **without** build cache
 
-**Alternative — zero-config from repo root:** the root `vercel.json` supplies
-`cd website && npm install` / `cd website && npm run build` / output `website/out`
-(plus security headers — keep these; framework-specific headers in root `vercel.json` are
-ignored when Root Directory is `website/`, the site needs no other headers).
+**Alternative — zero-config from repo root (no custom commands):** the root `package.json`
+delegates to `website/` (`postinstall` installs website deps, `build` builds them), and root
+`vercel.json` only sets `outputDirectory: website/out` + security headers. Verified from a
+clean slate: root `npm install && npm run build` → `website/out/index.html` → smoke ✅.
+Also enables local launch from the root: `npm run dev` / `npm run preview`.
 
 > ⚠️ Custom install commands kept failing on Vercel's builder with an npm usage dump
 > (`Run "npm help ci" for more info`) — `--prefix ci`, `cd … && npm ci`, and `cd … && npm install`
 > all exited 1, while identical commands succeed locally (lockfile verified valid and
-> npm-11-compatible). Prefer the Root Directory path above.
+> npm-11-compatible). That's why both paths above avoid custom commands entirely.
 > If it still fails, read the **first** lines of the npm error (above `--allow-remote`) — the
 > usage tail is identical for every failure mode; the head names the actual cause.
 - security headers + immutable cache for `/_next/static/*`

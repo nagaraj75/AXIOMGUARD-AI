@@ -1,0 +1,15 @@
+{
+  "name": "axiomguard-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AXIOMGUARD AI — repo root. The site lives in website/; these scripts delegate to it so Vercel's default flow (npm install → npm run build) works from the repo root with no custom commands.",
+  "scripts": {
+    "postinstall": "cd website && npm install",
+    "build": "cd website && npm run build",
+    "dev": "cd website && npm run dev",
+    "preview": "cd website && npm run preview"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
