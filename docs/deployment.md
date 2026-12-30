@@ -20,29 +20,23 @@ npm run typecheck # tsc --noEmit
 
 ## Vercel
 
-**Recommended — Root Directory path (Vercel's own install/build):**
-1. Settings → General → **Root Directory:** `website`
-2. Framework Preset: **Next.js** (auto-detected)
-3. Install / Build / Output overrides: **off** (Vercel defaults: `npm install`, `next build`, static export output)
-4. Node.js Version: **22.x**
-5. Redeploy **without** build cache
+**Live project:** `axiomguard-ai` (team `yekkalas-projects`) → https://axiomguard-ai.vercel.app
+Settings: Root Directory `website`, Node 26.x. Config is versioned in **`website/vercel.json`**
+(framework `null`, `npm run build`, output `out`, security headers) — the Next.js preset
+builder mishandles this static export (`routes-manifest.json` errors / empty output), so the
+site deploys as plain static files. There is intentionally **no root `vercel.json`** (it was
+applied relative to `website/` and emptied the deployment).
 
-**Alternative — zero-config from repo root (no custom commands):** the root `package.json`
-delegates to `website/` (`postinstall` installs website deps, `build` builds them), and root
-`vercel.json` only sets `outputDirectory: website/out` + security headers. Verified from a
-clean slate: root `npm install && npm run build` → `website/out/index.html` → smoke ✅.
-Also enables local launch from the root: `npm run dev` / `npm run preview`.
+Deploy (all verified working):
+- Git: push to `main` (project is Git-connected; Root Directory `website`)
+- CLI, from repo root: `vercel deploy --prod` (root `package.json` delegation also supports local `npm run dev` / `npm run preview`)
 
-> ⚠️ Custom install commands kept failing on Vercel's builder with an npm usage dump
-> (`Run "npm help ci" for more info`) — `--prefix ci`, `cd … && npm ci`, and `cd … && npm install`
-> all exited 1, while identical commands succeed locally (lockfile verified valid and
-> npm-11-compatible). That's why both paths above avoid custom commands entirely.
-> If it still fails, read the **first** lines of the npm error (above `--allow-remote`) — the
-> usage tail is identical for every failure mode; the head names the actual cause.
-- security headers + immutable cache for `/_next/static/*`
-
-Steps: [vercel.com/new](https://vercel.com/new) → import this repo → **Deploy** (no settings to change).
-Alternative: set project Root Directory to `website/` in the dashboard and delete the root `vercel.json` commands — either path works, not both.
+> ⚠️ History: custom install commands (`--prefix ci`, `cd && npm ci`, `cd && npm install`)
+> all failed on Vercel's builder with an npm usage dump while succeeding locally, and the
+> Next.js preset produced an empty deployment (404 NOT_FOUND on the production alias).
+> The static `website/vercel.json` path above is the verified-working configuration.
+> If it ever fails again, read the **first** lines of the npm error (above `--allow-remote`) —
+> the usage tail is identical for every failure mode; the head names the actual cause.
 
 ## Cloudflare Pages
 
