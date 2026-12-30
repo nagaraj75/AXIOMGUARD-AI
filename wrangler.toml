@@ -1,6 +1,9 @@
-# Cloudflare Pages config — deploy from the REPO ROOT.
-# Build command: npm --prefix website run build   |   Output: website/out
-# (website/wrangler.toml covers the alternative: project root set to `website/`.)
+# Cloudflare deploy config — run from the REPO ROOT.
+# Works with both:  npx wrangler deploy                       (Workers static assets)
+#                   npx wrangler pages deploy website/out     (Pages)
+# Build first:      npm --prefix website run build
 name = "axiomguard-ai"
 compatibility_date = "2024-11-01"
-pages_build_output_dir = "website/out"
+
+[assets]
+directory = "website/out"

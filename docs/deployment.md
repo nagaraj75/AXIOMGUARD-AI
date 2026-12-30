@@ -45,7 +45,14 @@ Root `wrangler.toml` (repo root) and `website/wrangler.toml` are both included �
 ```bash
 npm --prefix website run build
 npx wrangler pages deploy website/out --project-name axiomguard-ai
+# …or, equivalently (root wrangler.toml is a static-assets config):
+npx wrangler deploy
 ```
+
+> ⚠️ `Missing entry-point to Worker script or to assets directory` = plain `wrangler deploy`
+> ran against a Pages-only config. The included `wrangler.toml` files now carry an `[assets]`
+> directory (`website/out` at repo root, `out` under `website/`), so both commands above work.
+> Build first — `out/` is gitignored and absent on a fresh clone.
 
 > ⚠️ `Could not detect a directory containing static files` = Cloudflare was pointed at a folder
 > with no `index.html` in it (repo root, `website/`, or an unbuilt clone — `out/` is gitignored).
