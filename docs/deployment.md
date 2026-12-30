@@ -22,14 +22,18 @@ npm run typecheck # tsc --noEmit
 
 `vercel.json` at the repo root already points Vercel at the site:
 
-- install: `cd website && npm ci`
+- install: `cd website && npm install`
 - build: `cd website && npm run build`
 - output: `website/out`
 
-> ⚠️ Do **not** use `npm --prefix website ci` here — Vercel's builder rejected it with an npm
-> usage dump (`Command "npm --prefix website ci" exited with 1`) even though the same command
-> succeeds locally. The `cd`-form is accepted by Vercel's shell. (Lockfile sync was verified
-> separately: a local `npm ci` completes cleanly.)
+> ⚠️ Do **not** use `npm ci` (with or without `--prefix`) — Vercel's builder rejects it with an
+> npm usage dump (`Run "npm help ci" for more info`) even though `npm ci` succeeds locally.
+> Their bundled npm is older than the one that generated `package-lock.json`; plain
+> `npm install` (Vercel's Next.js default) tolerates the drift. Verified locally: clean
+> `rm -rf node_modules && npm install` → build → smoke, all green.
+> If it still fails, read the **first** lines of the npm error (above `--allow-remote`) — the
+> usage tail is identical for every failure mode; the head names the actual cause. Also confirm
+> the dashboard Install Command override is **off** (overrides beat `vercel.json`).
 - security headers + immutable cache for `/_next/static/*`
 
 Steps: [vercel.com/new](https://vercel.com/new) → import this repo → **Deploy** (no settings to change).
