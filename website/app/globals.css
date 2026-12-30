@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #070b16;
+  --color-navy-900: #0a1120;
+  --color-navy-850: #0d1628;
+  --color-navy-800: #111c31;
+  --color-navy-700: #1b2942;
+  --color-navy-600: #2a3a5c;
+  --color-cyan-glow: #22d3ee;
+  --color-violet-glow: #8b5cf6;
+  --color-mint: #34d399;
+  --color-amber: #fbbf24;
+  --color-rose: #fb7185;
+  --color-red: #ef4444;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #070b16;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+.field-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c8db0;
+  font-weight: 600;
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(17, 28, 49, 0.85), rgba(10, 17, 32, 0.9));
+  border: 1px solid rgba(124, 141, 176, 0.18);
+  border-radius: 1rem;
+}
+
+.accent-grad {
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+}
+
+.accent-text {
+  background: linear-gradient(90deg, #67e8f9, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Keep anchored sections clear of the fixed nav */
+section[id] {
+  scroll-margin-top: 9.5rem;
+}
+
+/* Slow rotation for the hub's dashed outer ring (SVG element) */
+.hub-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hub-spin 70s linear infinite;
+}
+
+@keyframes hub-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-ring { animation: none; }
+}
