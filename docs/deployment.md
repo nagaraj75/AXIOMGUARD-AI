@@ -22,9 +22,14 @@ npm run typecheck # tsc --noEmit
 
 `vercel.json` at the repo root already points Vercel at the site:
 
-- install: `npm --prefix website ci`
-- build: `npm --prefix website run build`
+- install: `cd website && npm ci`
+- build: `cd website && npm run build`
 - output: `website/out`
+
+> ⚠️ Do **not** use `npm --prefix website ci` here — Vercel's builder rejected it with an npm
+> usage dump (`Command "npm --prefix website ci" exited with 1`) even though the same command
+> succeeds locally. The `cd`-form is accepted by Vercel's shell. (Lockfile sync was verified
+> separately: a local `npm ci` completes cleanly.)
 - security headers + immutable cache for `/_next/static/*`
 
 Steps: [vercel.com/new](https://vercel.com/new) → import this repo → **Deploy** (no settings to change).
@@ -34,11 +39,24 @@ Alternative: set project Root Directory to `website/` in the dashboard and delet
 
 Root `wrangler.toml` (repo root) and `website/wrangler.toml` are both included — use whichever matches your project root. `website/public/_headers` ships with the build either way.
 
-**Git integration (recommended):** Pages → Create project → connect repo → set:
+**Git integration — Pages:** Create project → connect repo → set:
 - Project root directory: `website`
 - Build command: `npm run build`
 - Build output directory: `out`
 - Node version is read from `website/.nvmrc` (20)
+
+**Git integration — Workers Builds:** project settings:
+- Root directory: *(repo root — leave blank)*
+- Build command: `npm --prefix website ci && npm --prefix website run build`
+- Deploy command: `npx wrangler deploy`
+
+  Foolproof single-command variant (builds inside the deploy step, ignores the Build command):
+  `npm --prefix website ci && npm --prefix website run build && npx wrangler deploy`
+
+> ⚠️ `assets.directory … does not exist (/opt/buildhome/repo/website/out)` = the deploy step ran
+> before anything was built — `out/` is gitignored, so a fresh checkout never contains it.
+> Set the Build command above (or use the foolproof single deploy command). Verified by
+> simulating a fresh clone: delete `website/out`, rebuild from repo root, `wrangler deploy --dry-run` reads all 36 files.
 
 **Direct upload from repo root (no git):**
 
