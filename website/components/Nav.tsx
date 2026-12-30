@@ -14,9 +14,14 @@ const links = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -28,6 +33,11 @@ export default function Nav() {
         scrolled ? "border-b border-navy-700/60 bg-navy-950/85 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
+      <div
+        className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-cyan-glow to-violet-glow"
+        style={{ width: `${progress}%` }}
+        aria-hidden="true"
+      />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#top" className="group flex items-center gap-2.5" aria-label="AXIOMGUARD AI — back to top">
           <BrandMark className="h-9 w-10 shrink-0" />

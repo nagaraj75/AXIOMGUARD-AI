@@ -62,7 +62,7 @@ export default function Comparison() {
         {comparisonRows.map((row) => (
           <div
             key={row.id}
-            className="glass-card grid gap-3 p-5 transition-all sm:gap-4 sm:p-6 md:grid-cols-[180px_1fr_1fr]"
+            className="glass-card grid gap-3 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-glow/30 sm:gap-4 sm:p-6 md:grid-cols-[180px_1fr_1fr]"
           >
             <div className="flex items-start gap-2">
               <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-cyan-glow/70" aria-hidden="true" />

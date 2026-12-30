@@ -8,7 +8,10 @@ export default function CtaFooter() {
       <div className="pointer-events-none absolute top-0 left-1/2 h-[1px] w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-violet-glow/60 to-transparent" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <div className="flex flex-col items-center text-center">
-          <BrandMark className="h-16 w-[4.5rem]" />
+          <span className="relative inline-block">
+            <span className="absolute inset-0 -z-10 rounded-full bg-violet-glow/30 blur-2xl motion-safe:animate-pulse" aria-hidden="true" />
+            <BrandMark className="h-16 w-[4.5rem]" />
+          </span>
           <p className="mt-3 text-sm font-bold tracking-[0.28em] text-slate-100">
             AXIOMGUARD <span className="text-cyan-glow">AI</span>
           </p>

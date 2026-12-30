@@ -1,9 +1,132 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Play, Pause, RotateCcw, Check } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ChevronRight,
+  ChevronLeft,
+  Play,
+  Pause,
+  RotateCcw,
+  Check,
+  Bot,
+  Fingerprint,
+  Triangle,
+  Timer,
+  Activity,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 import Section from "./Section";
 import { pipelineNodes, pipelinePhases, pipelineMeta } from "@/content/pipeline";
+
+
+/** Visual stages of the diagram header — mapped onto the 10 pipeline modules. */
+const STAGES: { label: string; sub: string; icon: LucideIcon; x: number; module: number }[] = [
+  { label: "Agent", sub: "register", icon: Bot, x: 9, module: 0 },
+  { label: "Identity", sub: "gate", icon: Fingerprint, x: 29, module: 2 },
+  { label: "Policy", sub: "deny / allow", icon: Triangle, x: 49, module: 4 },
+  { label: "Lease", sub: "ttl arc", icon: Timer, x: 59, module: 5 },
+  { label: "Monitor", sub: "drift check", icon: Activity, x: 70, module: 7 },
+  { label: "Audit", sub: "evidence", icon: ShieldCheck, x: 88, module: 9 },
+];
+
+const STAGE_FOR_MODULE = [0, 0, 1, 1, 2, 3, 4, 4, 4, 5];
+
+function stageColor(stageIdx: number): string {
+  return pipelinePhases[pipelineNodes[STAGES[stageIdx].module].phase].color;
+}
+
+/**
+ * Animated pipeline diagram — synced to the tour below: completed stages fill,
+ * the active stage glows, and a packet dot travels the connector to it.
+ * Nodes are buttons that jump the tour to their module.
+ */
+function PipelineDiagram({ activeIdx, onSelect }: { activeIdx: number; onSelect: (i: number) => void }) {
+  const reduce = useReducedMotion();
+  const stageIdx = STAGE_FOR_MODULE[activeIdx];
+  const stage = STAGES[stageIdx];
+  const progress = ((stage.x - 9) / 79) * 100;
+
+  return (
+    <figure className="glass-card relative mb-8 overflow-hidden">
+      <div
+        className="relative aspect-[10/3] min-h-[150px] w-full"
+        role="group"
+        aria-label="Interactive pipeline diagram — synced with the tour below. Select a node to jump to its module."
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(42,58,92,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(42,58,92,0.35) 1px, transparent 1px)",
+          backgroundSize: "16.666% 33.333%",
+        }}
+      >
+        {/* connector line + progress */}
+        <div className="absolute top-1/2 left-[9%] h-0.5 w-[79%] -translate-y-1/2 rounded bg-navy-700" aria-hidden="true">
+          <motion.div
+            className="h-full rounded bg-gradient-to-r from-cyan-glow to-violet-glow"
+            initial={false}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: reduce ? 0 : 0.6, ease: "easeOut" }}
+          />
+          {/* travelling packet */}
+          <motion.span
+            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-100 shadow-[0_0_14px_4px_rgba(34,211,238,0.55)]"
+            initial={false}
+            animate={{ left: `${progress}%` }}
+            transition={{ duration: reduce ? 0 : 0.6, ease: "easeOut" }}
+            aria-hidden="true"
+          />
+        </div>
+
+        {STAGES.map((st, i) => {
+          const color = stageColor(i);
+          const isActive = i === stageIdx;
+          const done = i < stageIdx;
+          const Icon = st.icon;
+          return (
+            <div key={st.label} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${st.x}%` }}>
+              <span
+                className={`absolute -top-8 left-1/2 -translate-x-1/2 font-mono text-[10px] font-semibold tracking-wider whitespace-nowrap uppercase transition-colors sm:text-xs ${
+                  isActive ? "text-slate-100" : done ? "text-slate-400" : "text-slate-500"
+                }`}
+                aria-hidden="true"
+              >
+                {st.label}
+              </span>
+              <motion.button
+                type="button"
+                onClick={() => onSelect(st.module)}
+                aria-pressed={isActive}
+                aria-current={isActive ? "step" : undefined}
+                aria-label={`${st.label} stage — open ${pipelineNodes[st.module].label}`}
+                className="relative grid h-11 w-11 place-items-center rounded-full transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow sm:h-14 sm:w-14"
+                style={{
+                  background: done ? color : isActive ? `${color}26` : "#0d1628",
+                  color: done ? "#070b16" : color,
+                  boxShadow: `inset 0 0 0 2px ${color}${isActive ? "" : "55"}${isActive ? `, 0 0 22px ${color}88` : ""}`,
+                }}
+                animate={isActive && !reduce ? { scale: [1, 1.12, 1] } : { scale: 1 }}
+                transition={isActive && !reduce ? { duration: 1.6, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
+              >
+                {done ? <Check className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" /> : <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />}
+              </motion.button>
+              <span
+                className={`absolute top-full left-1/2 mt-2 hidden -translate-x-1/2 font-mono text-[10px] whitespace-nowrap text-slate-400 sm:text-xs ${
+                  i === 2 || i === 3 ? "lg:block" : "sm:block"
+                } ${isActive ? "font-semibold text-slate-200" : ""}`}
+                aria-hidden="true"
+              >
+                {st.sub}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <figcaption className="border-t border-navy-700/70 px-5 py-3 text-xs text-slate-400">
+        Live diagram — synced with the tour below. Click a node to jump to its module.
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function PipelineSection() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -39,13 +162,7 @@ export default function PipelineSection() {
       title={pipelineMeta.title}
       subtitle={pipelineMeta.subtitle}
     >
-      <figure className="glass-card mb-8 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/flow-pipeline.svg" alt="Concept pipeline diagram: agent orb passing through identity, policy, lease and monitoring gates" className="aspect-[10/3] w-full object-cover" />
-        <figcaption className="border-t border-navy-700/70 px-5 py-3 text-xs text-slate-400">
-          Pipeline overview — how an agent request travels from identity to audit evidence.
-        </figcaption>
-      </figure>
+      <PipelineDiagram activeIdx={activeIdx} onSelect={select} />
 
       {/* Controls */}
       <div className="mb-5 flex flex-wrap items-center gap-3">

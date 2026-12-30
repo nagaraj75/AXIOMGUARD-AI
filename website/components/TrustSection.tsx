@@ -38,9 +38,9 @@ export default function TrustSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
-              className="glass-card p-6"
+              className="glass-card group p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-violet-glow/40"
             >
-              <Icon className="h-6 w-6 text-violet-glow" aria-hidden="true" />
+              <Icon className="h-6 w-6 text-violet-glow transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
               <h3 className="mt-4 text-base font-semibold text-slate-100">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.detail}</p>
             </motion.div>

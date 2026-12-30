@@ -147,8 +147,16 @@ export default function BadgesLease() {
           </dl>
 
           <p className="mt-5 rounded-lg border border-dashed border-amber/30 bg-amber/5 px-3 py-2.5 text-[11px] leading-relaxed text-amber/90">
-            Lease design from the PRD — illustrative countdown, not a production timer.
+            Illustrative countdown — not a production timer.
           </p>
+          {expired && (
+            <button
+              onClick={() => setRemaining(leaseDemo.leaseDurationSec)}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-glow to-violet-glow px-4 py-2.5 text-sm font-semibold text-navy-950 transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow"
+            >
+              Renew demo lease
+            </button>
+          )}
         </div>
       </div>
     </Section>
