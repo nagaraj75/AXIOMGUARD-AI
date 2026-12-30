@@ -1,0 +1,57 @@
+# Deployment — Vercel · Cloudflare Pages · Local
+
+The site is a **Next.js static export** (`output: "export"` in `website/next.config.ts`).
+One build produces `website/out/` — deploy that folder anywhere static. No server runtime needed.
+
+Prereqs everywhere: **Node ≥ 20** (`website/.nvmrc` = 20, `engines` in `website/package.json`).
+
+## Local launch
+
+```bash
+cd website
+npm ci            # first time only (or: npm install)
+
+npm run dev       # dev server  -> http://localhost:3000  (hot reload)
+npm run build     # production static export -> website/out/
+npm run preview   # serve the export locally -> http://localhost:4173
+npm run smoke     # assert sections/assets/no dead links in out/index.html
+npm run typecheck # tsc --noEmit
+```
+
+## Vercel (zero-config from repo root)
+
+`vercel.json` at the repo root already points Vercel at the site:
+
+- install: `npm --prefix website ci`
+- build: `npm --prefix website run build`
+- output: `website/out`
+- security headers + immutable cache for `/_next/static/*`
+
+Steps: [vercel.com/new](https://vercel.com/new) → import this repo → **Deploy** (no settings to change).
+Alternative: set project Root Directory to `website/` in the dashboard and delete the root `vercel.json` commands — either path works, not both.
+
+## Cloudflare Pages
+
+`website/wrangler.toml` + `website/public/_headers` are included.
+
+**Git integration:** Pages → Create project → connect repo → set:
+- Project root directory: `website`
+- Build command: `npm run build`
+- Build output directory: `out`
+- Node version is read from `website/.nvmrc` (20)
+
+**Direct upload (no git):**
+
+```bash
+cd website && npm run build
+npx wrangler pages deploy out --project-name axiomguard-ai
+```
+
+`_headers` (security headers + long cache for `/_next/static/*`) is copied into `out/` at build time and applied by Pages automatically. It is ignored by Vercel/local `serve` — each target uses its own headers config (`vercel.json` for Vercel).
+
+## Notes
+
+- **Trailing slashes:** `trailingSlash: true` — routes export as `path/index.html`; all three hosts serve them correctly.
+- **Images:** `images.unoptimized: true` — no image optimization server needed.
+- **Favicon:** `app/icon.svg` (linked) + `public/favicon.ico` (fallback probe).
+- **Not included:** actual deployments (needs your Vercel/Cloudflare accounts), custom domains, analytics.
