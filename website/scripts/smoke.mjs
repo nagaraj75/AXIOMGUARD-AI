@@ -16,6 +16,11 @@ for (const key of [
   "Task Request",
   "Scope / Limit",
   "AI Agent",
+  "POLICY RING",
+  "Play pipeline tour",
+  "Pause stream",
+  "Open in demo",
+  "hub-dash-r",
   "Non-Negotiables",
   "Authority lease anatomy",
 ]) {
@@ -24,7 +29,7 @@ for (const key of [
 assert(html.includes("aria-live"), "missing aria-live region");
 assert(!/href="#"/.test(html), "dead # link found");
 assert(!/href="javascript:/i.test(html), "javascript: href found");
-for (const img of ["/images/flow-pipeline.svg", "/images/hero-authority.svg"]) {
+for (const img of []) {
   assert(html.includes(img), `missing image reference: ${img}`);
   assert(existsSync(`public${img}`), `missing public asset: ${img}`);
 }

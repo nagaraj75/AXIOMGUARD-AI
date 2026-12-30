@@ -108,13 +108,14 @@ export default function AuthorityHub() {
             <button
               key={c.id}
               onClick={() => onInput(c)}
-              className="group flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-left shadow-[0_0_24px_rgba(34,211,238,0.06)] transition-all hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow"
+              className="group relative flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-left shadow-[0_0_24px_rgba(34,211,238,0.06)] transition-all hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow"
             >
-              <c.icon className="h-6 w-6 shrink-0" style={{ color: c.color }} aria-hidden="true" />
+              <c.icon className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" style={{ color: c.color }} aria-hidden="true" />
               <span>
                 <span className="block text-sm font-semibold text-slate-100">{c.label}</span>
                 <span className="block text-[11px] text-slate-400">{c.sub}</span>
               </span>
+              <span className="hub-dash-r pointer-events-none absolute top-1/2 -right-8 hidden h-[2px] w-8 -translate-y-1/2 lg:block" aria-hidden="true" />
             </button>
           ))}
           <p className="hidden text-center text-[11px] text-slate-400 lg:block">Click an input → jumps to that flow stage</p>
@@ -148,9 +149,14 @@ export default function AuthorityHub() {
             <circle cx="200" cy="200" r="96" fill="rgba(10,17,32,0.55)" stroke="rgba(124,141,176,0.25)" />
           </svg>
 
+          {/* orbiting packet on the dashed ring */}
+          <div className="hub-orbit pointer-events-none absolute inset-[9.5%]" aria-hidden="true">
+            <span className="absolute top-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-100 shadow-[0_0_10px_3px_rgba(34,211,238,0.6)]" />
+          </div>
+
           {/* center agent */}
           <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 rounded-2xl bg-navy-850/90 px-5 py-4 text-center ring-1 ring-cyan-glow/40">
-            <Bot className="h-9 w-9 text-cyan-glow" aria-hidden="true" />
+            <Bot className="h-9 w-9 text-cyan-glow motion-safe:animate-[hub-float_3s_ease-in-out_infinite]" aria-hidden="true" />
             <span className="text-sm font-bold text-slate-100">AI Agent</span>
             <span className="text-[10px] tracking-widest text-slate-400 uppercase">under authority</span>
           </div>
@@ -163,6 +169,8 @@ export default function AuthorityHub() {
               <button
                 key={s.id}
                 onClick={() => setActive(s)}
+                onMouseEnter={() => setActive(s)}
+                onFocus={() => setActive(s)}
                 aria-pressed={isActive}
                 className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow"
                 style={pos}
@@ -187,12 +195,13 @@ export default function AuthorityHub() {
             <button
               key={c.id}
               onClick={() => onOutcome(c)}
-              className={`flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-left shadow-[0_0_24px_rgba(139,92,246,0.06)] transition-all hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow ${
+              className={`group relative flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-left shadow-[0_0_24px_rgba(139,92,246,0.06)] transition-all hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow ${
                 active.outcome === c.id ? "ring-1" : ""
               }`}
               style={active.outcome === c.id ? { ["--tw-ring-color" as string]: `${c.color}88` } : undefined}
             >
-              <c.icon className="h-6 w-6 shrink-0" style={{ color: c.color }} aria-hidden="true" />
+              <span className="hub-dash-l pointer-events-none absolute top-1/2 -left-8 hidden h-[2px] w-8 -translate-y-1/2 lg:block" aria-hidden="true" />
+              <c.icon className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" style={{ color: c.color }} aria-hidden="true" />
               <span>
                 <span className="block text-sm font-semibold text-slate-100">{c.label}</span>
                 <span className="block text-[11px] text-slate-400">{c.sub}</span>

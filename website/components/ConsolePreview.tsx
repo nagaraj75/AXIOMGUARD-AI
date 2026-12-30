@@ -474,29 +474,26 @@ export default function ConsolePreview() {
 
       <div className="grid lg:grid-cols-[230px_1fr]">
         {/* Screen tabs */}
-        <div className="border-b border-navy-700/70 p-3 lg:border-r lg:border-b-0" role="tablist" aria-label="Console screens">
-          <ul className="flex gap-1.5 overflow-x-auto lg:flex-col lg:overflow-visible">
+        <div className="flex gap-1.5 overflow-x-auto border-b border-navy-700/70 p-3 lg:flex-col lg:overflow-visible lg:border-r lg:border-b-0" role="tablist" aria-label="Console screens">
             {screens.map((s) => {
               const Icon = iconMap[s.icon] ?? Gauge;
               const isActive = s.id === activeId;
               return (
-                <li key={s.id} className="shrink-0 lg:shrink">
-                  <button
+                <button
+                    key={s.id}
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveId(s.id)}
-                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm whitespace-nowrap transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow ${
+                    className={`flex w-full shrink-0 items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm whitespace-nowrap transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-glow lg:shrink ${
                       isActive ? "bg-cyan-glow/10 font-semibold text-cyan-100 ring-1 ring-cyan-glow/40" : "text-slate-400 hover:bg-navy-800 hover:text-slate-200"
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="hidden sm:inline">{s.num} · {s.title}</span>
                     <span className="sm:hidden">{s.num}</span>
-                  </button>
-                </li>
+                </button>
               );
             })}
-          </ul>
         </div>
 
         {/* Panel */}

@@ -41,7 +41,7 @@ body {
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7c8db0;
+  color: #9db1cf;
   font-weight: 600;
 }
 
@@ -80,4 +80,34 @@ section[id] {
 
 @media (prefers-reduced-motion: reduce) {
   .hub-ring { animation: none; }
+}
+
+.hub-orbit {
+  animation: hub-spin 16s linear infinite;
+}
+
+@keyframes hub-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-orbit { animation: none; }
+}
+
+/* Animated dashed connectors (hub chips → wheel), marching toward the wheel */
+.hub-dash-r, .hub-dash-l {
+  background-repeat: repeat-x;
+  background-size: 12px 2px;
+  animation: hub-dash-move 0.7s linear infinite;
+}
+.hub-dash-r { background-image: linear-gradient(90deg, rgba(34,211,238,0.75) 50%, transparent 50%); }
+.hub-dash-l { background-image: linear-gradient(90deg, rgba(167,139,250,0.75) 50%, transparent 50%); }
+
+@keyframes hub-dash-move {
+  to { background-position-x: -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-dash-r, .hub-dash-l { animation: none; }
 }
