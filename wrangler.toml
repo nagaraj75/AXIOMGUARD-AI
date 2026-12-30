@@ -1,0 +1,6 @@
+# Cloudflare Pages config — deploy from the REPO ROOT.
+# Build command: npm --prefix website run build   |   Output: website/out
+# (website/wrangler.toml covers the alternative: project root set to `website/`.)
+name = "axiomguard-ai"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "website/out"

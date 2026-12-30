@@ -32,20 +32,25 @@ Alternative: set project Root Directory to `website/` in the dashboard and delet
 
 ## Cloudflare Pages
 
-`website/wrangler.toml` + `website/public/_headers` are included.
+Root `wrangler.toml` (repo root) and `website/wrangler.toml` are both included — use whichever matches your project root. `website/public/_headers` ships with the build either way.
 
-**Git integration:** Pages → Create project → connect repo → set:
+**Git integration (recommended):** Pages → Create project → connect repo → set:
 - Project root directory: `website`
 - Build command: `npm run build`
 - Build output directory: `out`
 - Node version is read from `website/.nvmrc` (20)
 
-**Direct upload (no git):**
+**Direct upload from repo root (no git):**
 
 ```bash
-cd website && npm run build
-npx wrangler pages deploy out --project-name axiomguard-ai
+npm --prefix website run build
+npx wrangler pages deploy website/out --project-name axiomguard-ai
 ```
+
+> ⚠️ `Could not detect a directory containing static files` = Cloudflare was pointed at a folder
+> with no `index.html` in it (repo root, `website/`, or an unbuilt clone — `out/` is gitignored).
+> Fix: build first, then point the output directory at **`out`** (root=`website/`) or
+> **`website/out`** (root=repo root). Never the source folders.
 
 `_headers` (security headers + long cache for `/_next/static/*`) is copied into `out/` at build time and applied by Pages automatically. It is ignored by Vercel/local `serve` — each target uses its own headers config (`vercel.json` for Vercel).
 
