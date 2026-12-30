@@ -18,22 +18,26 @@ npm run smoke     # assert sections/assets/no dead links in out/index.html
 npm run typecheck # tsc --noEmit
 ```
 
-## Vercel (zero-config from repo root)
+## Vercel
 
-`vercel.json` at the repo root already points Vercel at the site:
+**Recommended — Root Directory path (Vercel's own install/build):**
+1. Settings → General → **Root Directory:** `website`
+2. Framework Preset: **Next.js** (auto-detected)
+3. Install / Build / Output overrides: **off** (Vercel defaults: `npm install`, `next build`, static export output)
+4. Node.js Version: **22.x**
+5. Redeploy **without** build cache
 
-- install: `cd website && npm install`
-- build: `cd website && npm run build`
-- output: `website/out`
+**Alternative — zero-config from repo root:** the root `vercel.json` supplies
+`cd website && npm install` / `cd website && npm run build` / output `website/out`
+(plus security headers — keep these; framework-specific headers in root `vercel.json` are
+ignored when Root Directory is `website/`, the site needs no other headers).
 
-> ⚠️ Do **not** use `npm ci` (with or without `--prefix`) — Vercel's builder rejects it with an
-> npm usage dump (`Run "npm help ci" for more info`) even though `npm ci` succeeds locally.
-> Their bundled npm is older than the one that generated `package-lock.json`; plain
-> `npm install` (Vercel's Next.js default) tolerates the drift. Verified locally: clean
-> `rm -rf node_modules && npm install` → build → smoke, all green.
+> ⚠️ Custom install commands kept failing on Vercel's builder with an npm usage dump
+> (`Run "npm help ci" for more info`) — `--prefix ci`, `cd … && npm ci`, and `cd … && npm install`
+> all exited 1, while identical commands succeed locally (lockfile verified valid and
+> npm-11-compatible). Prefer the Root Directory path above.
 > If it still fails, read the **first** lines of the npm error (above `--allow-remote`) — the
-> usage tail is identical for every failure mode; the head names the actual cause. Also confirm
-> the dashboard Install Command override is **off** (overrides beat `vercel.json`).
+> usage tail is identical for every failure mode; the head names the actual cause.
 - security headers + immutable cache for `/_next/static/*`
 
 Steps: [vercel.com/new](https://vercel.com/new) → import this repo → **Deploy** (no settings to change).
