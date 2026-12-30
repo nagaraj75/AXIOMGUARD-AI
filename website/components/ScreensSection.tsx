@@ -11,6 +11,7 @@ import {
   Plug,
 } from "lucide-react";
 import Section from "./Section";
+import ConsolePreview from "./ConsolePreview";
 import { screens, screensMeta } from "@/content/screens";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>> = {
@@ -32,6 +33,8 @@ export default function ScreensSection() {
       title={screensMeta.title}
       subtitle={screensMeta.subtitle}
     >
+      <ConsolePreview />
+      <p className="field-label mb-4">Screen specifications</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {screens.map((s, i) => {
           const Icon = iconMap[s.icon] ?? Gauge;

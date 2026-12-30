@@ -76,5 +76,5 @@ export const screens: ScreenInfo[] = [
 
 export const screensMeta = {
   title: "The Console",
-  subtitle: "Eight screens from the UI Screen Pack — conceptually mapped here, not a live product.",
+  subtitle: "Eight screens from the UI Screen Pack. Try the live demo above — ticking data, working approve / revoke / simulate actions — then browse the spec cards below.",
 };
